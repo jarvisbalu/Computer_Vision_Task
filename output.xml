@@ -1,0 +1,1109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.0 (Python 3.12.3 on linux)" generated="2025-12-24T19:26:13.981376" rpa="false" schemaversion="5">
+<suite id="s1" name="Wiki" source="/home/codezeros/Desktop/Computer Vision/your-test-folder/TestCase/wiki.robot">
+<kw name="Open Wikipedia Home Page" type="SETUP">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:14.200205" level="INFO">Opening browser 'Chrome' to base url 'https://en.wikipedia.org'.</msg>
+<arg>${URL}</arg>
+<arg>${BROWSER}</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:14.199956" elapsed="2.790448"/>
+</kw>
+<kw name="Maximize Browser Window" owner="SeleniumLibrary">
+<doc>Maximizes current browser window.</doc>
+<status status="PASS" start="2025-12-24T19:26:16.990919" elapsed="0.056038"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:14.199250" elapsed="2.849503"/>
+</kw>
+<test id="s1-t1" name="TC01_Verify_Wikipedia_Logo_Using_Image_Comparison" line="65">
+<kw name="Given Wikipedia home page is open">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:17.050587" level="INFO">Opening url 'https://en.wikipedia.org'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.050374" elapsed="0.386350"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:17.049795" elapsed="0.387039"/>
+</kw>
+<kw name="When I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:17.437973" level="INFO">${timestamp} = 2025-12-24 19:26:17</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.437748" elapsed="0.000255"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:17.438299" level="INFO">${filename} = TC01_logo_home_2025-12-24 19:26:17.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.438121" elapsed="0.000204"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:17.709057" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC01_logo_home_2025-12-24%2019%3A26%3A17.png"&gt;&lt;img src="TC01_logo_home_2025-12-24%2019%3A26%3A17.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:17.709187" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC01_logo_home_2025-12-24 19:26:17.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.438436" elapsed="0.270780"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:17.872032" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-1.png"&gt;&lt;img src="selenium-screenshot-1.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.709381" elapsed="0.162746"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:17.872608" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC01_logo_home_2025-12-24 19:26:17.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.872288" elapsed="0.000362"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:17.873184" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC01_logo_home_2025-12-24 19:26:17.png"&gt;/home/codezeros/Desktop/Computer Vision/TC01_logo_home_2025-12-24 19:26:17.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC01_logo_home_2025-12-24 19:26:17.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC01_logo_home_2025-12-24 19:26:17.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.872800" elapsed="0.000446"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:17.873535" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC01_logo_home_2025-12-24 19:26:17.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.873376" elapsed="0.000206"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:18.005313" level="INFO">${status} = PASS</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:17.873693" elapsed="0.131662"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.005538" elapsed="0.000185"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.005836" elapsed="0.000165"/>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="PASS" start="2025-12-24T19:26:17.437431" elapsed="0.568643"/>
+</kw>
+<arg>TC01_logo_home</arg>
+<arg>${HOME_TEMPLATE}</arg>
+<status status="PASS" start="2025-12-24T19:26:17.437080" elapsed="0.569055"/>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:18.006713" level="INFO">Screenshot comparison passed for: TC01_logo_home</msg>
+<arg>Screenshot comparison passed for: ${name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.006597" elapsed="0.000160"/>
+</kw>
+<arg>TC01_logo_home</arg>
+<status status="PASS" start="2025-12-24T19:26:18.006339" elapsed="0.000481"/>
+</kw>
+<doc>Verify Wikipedia logo presence on home page using template matching</doc>
+<status status="PASS" start="2025-12-24T19:26:17.048968" elapsed="0.957979"/>
+</test>
+<test id="s1-t2" name="TC02_Validate_Search_Box_Position_Using_Image_Comparison" line="71">
+<kw name="Given Wikipedia home page is open">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:18.007829" level="INFO">Opening url 'https://en.wikipedia.org'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.007712" elapsed="0.340687"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:18.007515" elapsed="0.341011"/>
+</kw>
+<kw name="When I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:18.349730" level="INFO">${timestamp} = 2025-12-24 19:26:18</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.349480" elapsed="0.000281"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:18.350070" level="INFO">${filename} = TC02_search_box_home_2025-12-24 19:26:18.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.349889" elapsed="0.000208"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:18.544480" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC02_search_box_home_2025-12-24%2019%3A26%3A18.png"&gt;&lt;img src="TC02_search_box_home_2025-12-24%2019%3A26%3A18.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:18.544642" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC02_search_box_home_2025-12-24 19:26:18.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.350221" elapsed="0.194450"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:18.729671" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.544851" elapsed="0.184919"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:18.730151" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC02_search_box_home_2025-12-24 19:26:18.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.729929" elapsed="0.000249"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:18.730643" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC02_search_box_home_2025-12-24 19:26:18.png"&gt;/home/codezeros/Desktop/Computer Vision/TC02_search_box_home_2025-12-24 19:26:18.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC02_search_box_home_2025-12-24 19:26:18.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC02_search_box_home_2025-12-24 19:26:18.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.730284" elapsed="0.000457"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:18.731072" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC02_search_box_home_2025-12-24 19:26:18.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.730930" elapsed="0.000191"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:18.848017" level="INFO">${status} = PASS</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.731234" elapsed="0.116826"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.848220" elapsed="0.000180"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.848541" elapsed="0.000173"/>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="PASS" start="2025-12-24T19:26:18.349156" elapsed="0.499630"/>
+</kw>
+<arg>TC02_search_box_home</arg>
+<arg>${HOME_TEMPLATE}</arg>
+<status status="PASS" start="2025-12-24T19:26:18.348787" elapsed="0.500057"/>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:18.849604" level="INFO">Screenshot comparison passed for: TC02_search_box_home</msg>
+<arg>Screenshot comparison passed for: ${name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.849314" elapsed="0.000337"/>
+</kw>
+<arg>TC02_search_box_home</arg>
+<status status="PASS" start="2025-12-24T19:26:18.849065" elapsed="0.000652"/>
+</kw>
+<doc>Validate search box area on home page using image comparison</doc>
+<status status="PASS" start="2025-12-24T19:26:18.007156" elapsed="0.842690"/>
+</test>
+<test id="s1-t3" name="TC03_Verify_Language_Selector_Dropdown_Visually" line="77">
+<kw name="Given Wikipedia home page is open">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:18.850722" level="INFO">Opening url 'https://en.wikipedia.org'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:18.850606" elapsed="0.267541"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:18.850386" elapsed="0.267867"/>
+</kw>
+<kw name="When I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:19.119412" level="INFO">${timestamp} = 2025-12-24 19:26:19</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.119182" elapsed="0.000262"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:19.119782" level="INFO">${filename} = TC03_language_selector_home_2025-12-24 19:26:19.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.119604" elapsed="0.000240"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:19.367899" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC03_language_selector_home_2025-12-24%2019%3A26%3A19.png"&gt;&lt;img src="TC03_language_selector_home_2025-12-24%2019%3A26%3A19.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:19.368047" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC03_language_selector_home_2025-12-24 19:26:19.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.119989" elapsed="0.248091"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:19.529521" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-3.png"&gt;&lt;img src="selenium-screenshot-3.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.368268" elapsed="0.161350"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:19.529996" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC03_language_selector_home_2025-12-24 19:26:19.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.529778" elapsed="0.000246"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:19.530471" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC03_language_selector_home_2025-12-24 19:26:19.png"&gt;/home/codezeros/Desktop/Computer Vision/TC03_language_selector_home_2025-12-24 19:26:19.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC03_language_selector_home_2025-12-24 19:26:19.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC03_language_selector_home_2025-12-24 19:26:19.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.530150" elapsed="0.000393"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:19.530880" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC03_language_selector_home_2025-12-24 19:26:19.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.530733" elapsed="0.000195"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:19.648429" level="INFO">${status} = PASS</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.531043" elapsed="0.117428"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.648644" elapsed="0.000173"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.648926" elapsed="0.000160"/>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="PASS" start="2025-12-24T19:26:19.118904" elapsed="0.530253"/>
+</kw>
+<arg>TC03_language_selector_home</arg>
+<arg>${HOME_TEMPLATE}</arg>
+<status status="PASS" start="2025-12-24T19:26:19.118511" elapsed="0.530705"/>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:19.649756" level="INFO">Screenshot comparison passed for: TC03_language_selector_home</msg>
+<arg>Screenshot comparison passed for: ${name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.649639" elapsed="0.000160"/>
+</kw>
+<arg>TC03_language_selector_home</arg>
+<status status="PASS" start="2025-12-24T19:26:19.649405" elapsed="0.000455"/>
+</kw>
+<doc>Verify language selector is visually present on home page</doc>
+<status status="PASS" start="2025-12-24T19:26:18.850067" elapsed="0.799909"/>
+</test>
+<test id="s1-t4" name="TC04_Validate_Main_Content_Area_Alignment" line="83">
+<kw name="Given Wikipedia home page is open">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:19.650881" level="INFO">Opening url 'https://en.wikipedia.org'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:19.650766" elapsed="0.345813"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:19.650578" elapsed="0.346119"/>
+</kw>
+<kw name="When I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:20.002749" level="INFO">${timestamp} = 2025-12-24 19:26:20</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.002386" elapsed="0.000405"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:20.003225" level="INFO">${filename} = TC04_main_content_home_2025-12-24 19:26:20.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.002978" elapsed="0.000277"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:20.225143" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC04_main_content_home_2025-12-24%2019%3A26%3A20.png"&gt;&lt;img src="TC04_main_content_home_2025-12-24%2019%3A26%3A20.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:20.225278" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC04_main_content_home_2025-12-24 19:26:20.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.003397" elapsed="0.221913"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:20.374974" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-4.png"&gt;&lt;img src="selenium-screenshot-4.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.225471" elapsed="0.149609"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:20.375482" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC04_main_content_home_2025-12-24 19:26:20.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.375256" elapsed="0.000274"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:20.375949" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC04_main_content_home_2025-12-24 19:26:20.png"&gt;/home/codezeros/Desktop/Computer Vision/TC04_main_content_home_2025-12-24 19:26:20.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC04_main_content_home_2025-12-24 19:26:20.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC04_main_content_home_2025-12-24 19:26:20.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.375653" elapsed="0.000376"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:20.376304" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC04_main_content_home_2025-12-24 19:26:20.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.376152" elapsed="0.000193"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:20.492800" level="INFO">${status} = PASS</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.376443" elapsed="0.116399"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.493000" elapsed="0.000174"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.493283" elapsed="0.000158"/>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="PASS" start="2025-12-24T19:26:20.001635" elapsed="0.491884"/>
+</kw>
+<arg>TC04_main_content_home</arg>
+<arg>${HOME_TEMPLATE}</arg>
+<status status="PASS" start="2025-12-24T19:26:19.999735" elapsed="0.493846"/>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:20.494122" level="INFO">Screenshot comparison passed for: TC04_main_content_home</msg>
+<arg>Screenshot comparison passed for: ${name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.494006" elapsed="0.000159"/>
+</kw>
+<arg>TC04_main_content_home</arg>
+<status status="PASS" start="2025-12-24T19:26:20.493780" elapsed="0.000448"/>
+</kw>
+<doc>Validate main content layout on home page using image comparison</doc>
+<status status="PASS" start="2025-12-24T19:26:19.650192" elapsed="0.844155"/>
+</test>
+<test id="s1-t5" name="TC05_Detect_Footer_Presence_Using_Image_Processing" line="89">
+<kw name="Given Wikipedia home page is open">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:20.495669" level="INFO">Opening url 'https://en.wikipedia.org'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.495538" elapsed="0.283464"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:20.495103" elapsed="0.284004"/>
+</kw>
+<kw name="When I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:20.780143" level="INFO">${timestamp} = 2025-12-24 19:26:20</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.779962" elapsed="0.000208"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:20.780434" level="INFO">${filename} = TC05_footer_home_2025-12-24 19:26:20.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.780274" elapsed="0.000186"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:20.987062" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC05_footer_home_2025-12-24%2019%3A26%3A20.png"&gt;&lt;img src="TC05_footer_home_2025-12-24%2019%3A26%3A20.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:20.987188" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC05_footer_home_2025-12-24 19:26:20.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.780587" elapsed="0.206630"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:21.265957" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-5.png"&gt;&lt;img src="selenium-screenshot-5.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:20.987384" elapsed="0.278764"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:21.266685" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC05_footer_home_2025-12-24 19:26:20.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:21.266421" elapsed="0.000297"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:21.267295" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC05_footer_home_2025-12-24 19:26:20.png"&gt;/home/codezeros/Desktop/Computer Vision/TC05_footer_home_2025-12-24 19:26:20.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC05_footer_home_2025-12-24 19:26:20.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC05_footer_home_2025-12-24 19:26:20.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:21.266870" elapsed="0.000488"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:21.267669" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC05_footer_home_2025-12-24 19:26:20.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:21.267482" elapsed="0.000236"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:21.268203" level="INFO">${status} = ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/com.png</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:21.267936" elapsed="0.000298"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:21.268406" elapsed="0.000215"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<msg time="2025-12-24T19:26:21.269054" level="FAIL">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/com.png != PASS</msg>
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="FAIL" start="2025-12-24T19:26:21.268798" elapsed="0.000432">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/com.png != PASS</status>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="FAIL" start="2025-12-24T19:26:20.779697" elapsed="0.489706">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/com.png != PASS</status>
+</kw>
+<arg>TC05_footer_home</arg>
+<arg>${FOOTER_TEMPLATE}</arg>
+<status status="FAIL" start="2025-12-24T19:26:20.779367" elapsed="0.490148">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/com.png != PASS</status>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<arg>TC05_footer_home</arg>
+<status status="NOT RUN" start="2025-12-24T19:26:21.269815" elapsed="0.000035"/>
+</kw>
+<doc>Detect presence of footer section using template matching</doc>
+<status status="FAIL" start="2025-12-24T19:26:20.494677" elapsed="0.775374">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/com.png != PASS</status>
+</test>
+<test id="s1-t6" name="TC06_Search_AI_And_Validate_Search_Results_Layout" line="95">
+<kw name="Given Wikipedia home page is open">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:21.271043" level="INFO">Opening url 'https://en.wikipedia.org'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:21.270910" elapsed="0.268924"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:21.270671" elapsed="0.269269"/>
+</kw>
+<kw name="When I search for term">
+<kw name="Search For Term">
+<kw name="Input Text" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:21.541187" level="INFO">Typing text 'Artificial Intelligence' into text field 'id:searchInput'.</msg>
+<arg>id:searchInput</arg>
+<arg>${term}</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-24T19:26:21.540840" elapsed="0.142896"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:21.684120" level="INFO">Clicking button '//button[text()="Search"]'.</msg>
+<arg>//button[text()="Search"]</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="PASS" start="2025-12-24T19:26:21.683924" elapsed="2.659834"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${term}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.343925" elapsed="0.054659"/>
+</kw>
+<arg>${term}</arg>
+<status status="PASS" start="2025-12-24T19:26:21.540568" elapsed="2.858144"/>
+</kw>
+<arg>Artificial Intelligence</arg>
+<status status="PASS" start="2025-12-24T19:26:21.540196" elapsed="2.858580"/>
+</kw>
+<kw name="And I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:24.400354" level="INFO">${timestamp} = 2025-12-24 19:26:24</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.399898" elapsed="0.000676"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:24.401112" level="INFO">${filename} = TC06_search_results_2025-12-24 19:26:24.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.400797" elapsed="0.000348"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:24.552255" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC06_search_results_2025-12-24%2019%3A26%3A24.png"&gt;&lt;img src="TC06_search_results_2025-12-24%2019%3A26%3A24.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:24.552438" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC06_search_results_2025-12-24 19:26:24.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.401291" elapsed="0.151249"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:24.701247" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-6.png"&gt;&lt;img src="selenium-screenshot-6.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.552765" elapsed="0.148588"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:24.701855" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC06_search_results_2025-12-24 19:26:24.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.701508" elapsed="0.000401"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:24.702367" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC06_search_results_2025-12-24 19:26:24.png"&gt;/home/codezeros/Desktop/Computer Vision/TC06_search_results_2025-12-24 19:26:24.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC06_search_results_2025-12-24 19:26:24.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC06_search_results_2025-12-24 19:26:24.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.702067" elapsed="0.000357"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:24.702706" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC06_search_results_2025-12-24 19:26:24.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.702554" elapsed="0.000195"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:24.811693" level="INFO">${status} = FAIL</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.702847" elapsed="0.108888"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.811893" elapsed="0.000170"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<msg time="2025-12-24T19:26:24.812373" level="FAIL">FAIL != PASS</msg>
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="FAIL" start="2025-12-24T19:26:24.812172" elapsed="0.000274">FAIL != PASS</status>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="FAIL" start="2025-12-24T19:26:24.399418" elapsed="0.413141">FAIL != PASS</status>
+</kw>
+<arg>TC06_search_results</arg>
+<arg>${SEARCH_RESULTS_TEMPLATE}</arg>
+<status status="FAIL" start="2025-12-24T19:26:24.399022" elapsed="0.413624">FAIL != PASS</status>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<arg>TC06_search_results</arg>
+<status status="NOT RUN" start="2025-12-24T19:26:24.812847" elapsed="0.000031"/>
+</kw>
+<doc>Search for Artificial Intelligence and validate search results layout</doc>
+<status status="FAIL" start="2025-12-24T19:26:21.270292" elapsed="3.542764">FAIL != PASS</status>
+</test>
+<test id="s1-t7" name="TC07_Identify_Article_Title_Area_Using_Template_Matching" line="102">
+<kw name="Given I am on article page">
+<kw name="Go To Article Page">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:24.814420" level="INFO">Opening url 'https://en.wikipedia.org/wiki/Artificial_intelligence'</msg>
+<arg>https://en.wikipedia.org/wiki/${article}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:24.814298" elapsed="0.594847"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${article}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.409321" elapsed="0.298166"/>
+</kw>
+<arg>${article}</arg>
+<status status="PASS" start="2025-12-24T19:26:24.814058" elapsed="0.893582"/>
+</kw>
+<arg>Artificial_intelligence</arg>
+<status status="PASS" start="2025-12-24T19:26:24.813815" elapsed="0.893887"/>
+</kw>
+<kw name="When I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:25.708893" level="INFO">${timestamp} = 2025-12-24 19:26:25</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.708698" elapsed="0.000223"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:25.709190" level="INFO">${filename} = TC07_article_title_2025-12-24 19:26:25.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.709029" elapsed="0.000187"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:25.855349" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC07_article_title_2025-12-24%2019%3A26%3A25.png"&gt;&lt;img src="TC07_article_title_2025-12-24%2019%3A26%3A25.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:25.855475" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC07_article_title_2025-12-24 19:26:25.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.709351" elapsed="0.146171"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:25.992428" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-7.png"&gt;&lt;img src="selenium-screenshot-7.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.855689" elapsed="0.136842"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:25.992932" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC07_article_title_2025-12-24 19:26:25.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.992697" elapsed="0.000325"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:25.993432" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC07_article_title_2025-12-24 19:26:25.png"&gt;/home/codezeros/Desktop/Computer Vision/TC07_article_title_2025-12-24 19:26:25.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC07_article_title_2025-12-24 19:26:25.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC07_article_title_2025-12-24 19:26:25.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.993143" elapsed="0.000348"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:25.993750" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC07_article_title_2025-12-24 19:26:25.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.993619" elapsed="0.000175"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:26.108167" level="INFO">${status} = PASS</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:25.993896" elapsed="0.114314"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:26.108370" elapsed="0.000212"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-12-24T19:26:26.108690" elapsed="0.000323"/>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="PASS" start="2025-12-24T19:26:25.708374" elapsed="0.400712"/>
+</kw>
+<arg>TC07_article_title</arg>
+<arg>${ARTICLE_TEMPLATE}</arg>
+<status status="PASS" start="2025-12-24T19:26:25.707981" elapsed="0.401162"/>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:26.109714" level="INFO">Screenshot comparison passed for: TC07_article_title</msg>
+<arg>Screenshot comparison passed for: ${name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:26.109599" elapsed="0.000158"/>
+</kw>
+<arg>TC07_article_title</arg>
+<status status="PASS" start="2025-12-24T19:26:26.109327" elapsed="0.000492"/>
+</kw>
+<doc>Identify article title area using template matching on article page</doc>
+<status status="PASS" start="2025-12-24T19:26:24.813375" elapsed="1.296557"/>
+</test>
+<test id="s1-t8" name="TC08_Verify_Infobox_Presence_On_Article_Page" line="108">
+<kw name="Given I am on article page">
+<kw name="Go To Article Page">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:26.111192" level="INFO">Opening url 'https://en.wikipedia.org/wiki/Artificial_intelligence'</msg>
+<arg>https://en.wikipedia.org/wiki/${article}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:26.111074" elapsed="0.718495"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${article}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-12-24T19:26:26.829765" elapsed="0.110214"/>
+</kw>
+<arg>${article}</arg>
+<status status="PASS" start="2025-12-24T19:26:26.110863" elapsed="0.829356"/>
+</kw>
+<arg>Artificial_intelligence</arg>
+<status status="PASS" start="2025-12-24T19:26:26.110583" elapsed="0.829741"/>
+</kw>
+<kw name="When I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:26.941457" level="INFO">${timestamp} = 2025-12-24 19:26:26</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:26.941265" elapsed="0.000221"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:26.941771" level="INFO">${filename} = TC08_infobox_2025-12-24 19:26:26.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:26.941607" elapsed="0.000189"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:27.093112" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC08_infobox_2025-12-24%2019%3A26%3A26.png"&gt;&lt;img src="TC08_infobox_2025-12-24%2019%3A26%3A26.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:27.093239" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC08_infobox_2025-12-24 19:26:26.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:26.941921" elapsed="0.151346"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:27.227594" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-8.png"&gt;&lt;img src="selenium-screenshot-8.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.093433" elapsed="0.134285"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:27.228098" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC08_infobox_2025-12-24 19:26:26.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.227874" elapsed="0.000252"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:27.228548" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC08_infobox_2025-12-24 19:26:26.png"&gt;/home/codezeros/Desktop/Computer Vision/TC08_infobox_2025-12-24 19:26:26.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC08_infobox_2025-12-24 19:26:26.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC08_infobox_2025-12-24 19:26:26.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.228235" elapsed="0.000382"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:27.228877" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC08_infobox_2025-12-24 19:26:26.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.228740" elapsed="0.000180"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:27.350558" level="INFO">${status} = PASS</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.229017" elapsed="0.121591"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.350796" elapsed="0.000197"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.351214" elapsed="0.000182"/>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="PASS" start="2025-12-24T19:26:26.940996" elapsed="0.410473"/>
+</kw>
+<arg>TC08_infobox</arg>
+<arg>${ARTICLE_TEMPLATE}</arg>
+<status status="PASS" start="2025-12-24T19:26:26.940654" elapsed="0.410927"/>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:27.352142" level="INFO">Screenshot comparison passed for: TC08_infobox</msg>
+<arg>Screenshot comparison passed for: ${name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.352020" elapsed="0.000166"/>
+</kw>
+<arg>TC08_infobox</arg>
+<status status="PASS" start="2025-12-24T19:26:27.351781" elapsed="0.000468"/>
+</kw>
+<doc>Verify infobox presence on article page using image comparison</doc>
+<status status="PASS" start="2025-12-24T19:26:26.110194" elapsed="1.242172"/>
+</test>
+<test id="s1-t9" name="TC09_Validate_Table_Of_Contents_Visibility" line="114">
+<kw name="Given I am on article page">
+<kw name="Go To Article Page">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:27.353576" level="INFO">Opening url 'https://en.wikipedia.org/wiki/Artificial_intelligence'</msg>
+<arg>https://en.wikipedia.org/wiki/${article}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:27.353412" elapsed="0.688677"/>
+</kw>
+<kw name="Wait Until Page Contains" owner="SeleniumLibrary">
+<arg>${article}</arg>
+<doc>Waits until ``text`` appears on the current page.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.042260" elapsed="0.153496"/>
+</kw>
+<arg>${article}</arg>
+<status status="PASS" start="2025-12-24T19:26:27.353200" elapsed="0.842664"/>
+</kw>
+<arg>Artificial_intelligence</arg>
+<status status="PASS" start="2025-12-24T19:26:27.352974" elapsed="0.842954"/>
+</kw>
+<kw name="When I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:28.197038" level="INFO">${timestamp} = 2025-12-24 19:26:28</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.196819" elapsed="0.000251"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:28.197561" level="INFO">${filename} = TC09_toc_2025-12-24 19:26:28.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.197191" elapsed="0.000399"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:28.425840" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC09_toc_2025-12-24%2019%3A26%3A28.png"&gt;&lt;img src="TC09_toc_2025-12-24%2019%3A26%3A28.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:28.425970" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC09_toc_2025-12-24 19:26:28.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.197706" elapsed="0.228293"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:28.555054" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-9.png"&gt;&lt;img src="selenium-screenshot-9.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.426165" elapsed="0.128979"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:28.555539" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC09_toc_2025-12-24 19:26:28.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.555316" elapsed="0.000251"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:28.555965" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC09_toc_2025-12-24 19:26:28.png"&gt;/home/codezeros/Desktop/Computer Vision/TC09_toc_2025-12-24 19:26:28.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC09_toc_2025-12-24 19:26:28.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC09_toc_2025-12-24 19:26:28.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.555674" elapsed="0.000348"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:28.556260" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC09_toc_2025-12-24 19:26:28.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.556133" elapsed="0.000170"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:28.677873" level="INFO">${status} = PASS</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.556400" elapsed="0.121517"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.678073" elapsed="0.000169"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.678349" elapsed="0.000165"/>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="PASS" start="2025-12-24T19:26:28.196484" elapsed="0.482102"/>
+</kw>
+<arg>TC09_toc</arg>
+<arg>${ARTICLE_TEMPLATE}</arg>
+<status status="PASS" start="2025-12-24T19:26:28.196155" elapsed="0.482489"/>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:28.679162" level="INFO">Screenshot comparison passed for: TC09_toc</msg>
+<arg>Screenshot comparison passed for: ${name}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.679050" elapsed="0.000154"/>
+</kw>
+<arg>TC09_toc</arg>
+<status status="PASS" start="2025-12-24T19:26:28.678832" elapsed="0.000434"/>
+</kw>
+<doc>Validate table of contents visibility using image comparison</doc>
+<status status="PASS" start="2025-12-24T19:26:27.352591" elapsed="1.326789"/>
+</test>
+<test id="s1-t10" name="TC10_Resize_Browser_And_Validate_Layout_Consistency" line="120">
+<kw name="Given Wikipedia home page is open">
+<kw name="Go To" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:28.680339" level="INFO">Opening url 'https://en.wikipedia.org'</msg>
+<arg>${URL}</arg>
+<doc>Navigates the current browser window to the provided ``url``.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.680224" elapsed="0.316640"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:28.679969" elapsed="0.316999"/>
+</kw>
+<kw name="When I resize browser to desktop">
+<kw name="Resize Browser To Desktop">
+<kw name="Set Window Size" owner="SeleniumLibrary">
+<arg>1366</arg>
+<arg>768</arg>
+<doc>Sets current windows size to given ``width`` and ``height``.</doc>
+<status status="PASS" start="2025-12-24T19:26:28.998574" elapsed="0.105162"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:28.998195" elapsed="0.105742"/>
+</kw>
+<status status="PASS" start="2025-12-24T19:26:28.997189" elapsed="0.107468"/>
+</kw>
+<kw name="And I capture screenshot for test">
+<kw name="Capture Page Screenshot For Test">
+<kw name="Get Time" owner="BuiltIn">
+<msg time="2025-12-24T19:26:29.107186" level="INFO">${timestamp} = 2025-12-24 19:26:29</msg>
+<var>${timestamp}</var>
+<arg>result_format=%Y%m%d_%H%M%S</arg>
+<doc>Returns the given time in the requested format.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.106884" elapsed="0.000350"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-12-24T19:26:29.107617" level="INFO">${filename} = TC10_resized_layout_2025-12-24 19:26:29.png</msg>
+<var>${filename}</var>
+<arg>${name}_${timestamp}.png</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.107390" elapsed="0.000254"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:29.303567" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="TC10_resized_layout_2025-12-24%2019%3A26%3A29.png"&gt;&lt;img src="TC10_resized_layout_2025-12-24%2019%3A26%3A29.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2025-12-24T19:26:29.303741" level="INFO">${captured_path} = /home/codezeros/Desktop/Computer Vision/TC10_resized_layout_2025-12-24 19:26:29.png</msg>
+<var>${captured_path}</var>
+<arg>${filename}</arg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.107766" elapsed="0.196011"/>
+</kw>
+<kw name="Capture Page Screenshot" owner="SeleniumLibrary">
+<msg time="2025-12-24T19:26:29.390827" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-10.png"&gt;&lt;img src="selenium-screenshot-10.png" width="800px"&gt;&lt;/a&gt;</msg>
+<doc>Takes a screenshot of the current page and embeds it into a log file.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.303996" elapsed="0.086932"/>
+</kw>
+<kw name="Join Path" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:29.391553" level="INFO">${screenshot_path} = /home/codezeros/Desktop/Computer Vision/Screenshort/TC10_resized_layout_2025-12-24 19:26:29.png</msg>
+<var>${screenshot_path}</var>
+<arg>${OUTPUT_DIR}</arg>
+<arg>${filename}</arg>
+<doc>Joins the given path part(s) to the given base path.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.391093" elapsed="0.000492"/>
+</kw>
+<kw name="Move File" owner="OperatingSystem">
+<msg time="2025-12-24T19:26:29.392179" level="INFO" html="true">Moved file from '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/TC10_resized_layout_2025-12-24 19:26:29.png"&gt;/home/codezeros/Desktop/Computer Vision/TC10_resized_layout_2025-12-24 19:26:29.png&lt;/a&gt;' to '&lt;a href="file:///home/codezeros/Desktop/Computer Vision/Screenshort/TC10_resized_layout_2025-12-24 19:26:29.png"&gt;/home/codezeros/Desktop/Computer Vision/Screenshort/TC10_resized_layout_2025-12-24 19:26:29.png&lt;/a&gt;'.</msg>
+<arg>${captured_path}</arg>
+<arg>${screenshot_path}</arg>
+<doc>Moves the source file into the destination.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.391708" elapsed="0.000544"/>
+</kw>
+<kw name="Log" owner="BuiltIn">
+<msg time="2025-12-24T19:26:29.392569" level="INFO">Screenshot saved: /home/codezeros/Desktop/Computer Vision/Screenshort/TC10_resized_layout_2025-12-24 19:26:29.png</msg>
+<arg>Screenshot saved: ${screenshot_path}</arg>
+<doc>Logs the given message with the given level.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.392389" elapsed="0.000227"/>
+</kw>
+<kw name="Compare Screenshots Keyword" owner="opencv">
+<msg time="2025-12-24T19:26:29.392954" level="INFO">${status} = ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/cv.png</msg>
+<var>${status}</var>
+<arg>${screenshot_path}</arg>
+<arg>${template_path}</arg>
+<doc>Robot Framework keyword wrapper.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.392735" elapsed="0.000247"/>
+</kw>
+<kw name="Run Keyword If" owner="BuiltIn">
+<arg>'${status}' == 'ERROR'</arg>
+<arg>Fail</arg>
+<arg>${status}</arg>
+<doc>Runs the given keyword with the given arguments, if ``condition`` is true.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.393122" elapsed="0.000179"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<msg time="2025-12-24T19:26:29.393650" level="FAIL">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/cv.png != PASS</msg>
+<arg>${status}</arg>
+<arg>PASS</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="FAIL" start="2025-12-24T19:26:29.393422" elapsed="0.000299">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/cv.png != PASS</status>
+</kw>
+<arg>${name}</arg>
+<arg>${template_path}</arg>
+<status status="FAIL" start="2025-12-24T19:26:29.106056" elapsed="0.287777">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/cv.png != PASS</status>
+</kw>
+<arg>TC10_resized_layout</arg>
+<arg>${RESIZED_LAYOUT_TEMPLATE}</arg>
+<status status="FAIL" start="2025-12-24T19:26:29.105214" elapsed="0.288709">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/cv.png != PASS</status>
+</kw>
+<kw name="Then screenshot comparison should pass">
+<arg>TC10_resized_layout</arg>
+<status status="NOT RUN" start="2025-12-24T19:26:29.394309" elapsed="0.000036"/>
+</kw>
+<doc>Resize browser and validate layout consistency using image comparison</doc>
+<status status="FAIL" start="2025-12-24T19:26:28.679597" elapsed="0.714915">ERROR: Template not found: /home/codezeros/Desktop/Computer Vision/Pictures/cv.png != PASS</status>
+</test>
+<kw name="Close All Browsers" owner="SeleniumLibrary" type="TEARDOWN">
+<doc>Closes all open browsers and resets the browser cache.</doc>
+<status status="PASS" start="2025-12-24T19:26:29.395007" elapsed="0.123199"/>
+</kw>
+<status status="FAIL" start="2025-12-24T19:26:13.982174" elapsed="15.536208"/>
+</suite>
+<statistics>
+<total>
+<stat pass="7" fail="3" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat pass="7" fail="3" skip="0" id="s1" name="Wiki">Wiki</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
